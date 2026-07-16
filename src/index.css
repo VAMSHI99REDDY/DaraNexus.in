@@ -1,0 +1,102 @@
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
+  @import "tailwindcss";
+
+  @theme {
+    --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+    --font-display: "Space Grotesk", sans-serif;
+    --color-navy-900: #0a0a0a;
+    --color-navy-800: #1a1a1a;
+    --color-cyan-neon: #00f2ff;
+    --color-violet-neon: #7000ff;
+  }
+ /* Only on mobile - target Three.js canvases specifically */
+@media (max-width: 768px) {
+  .three-canvas canvas {
+    width: 100% !important;
+    height: 1px !important;
+  }
+}
+  @layer base {
+    body {
+      @apply bg-black text-white font-sans selection:bg-white/10;
+      overflow-x: hidden;
+    }
+  }
+
+  @layer utilities {
+    .glass {
+      @apply backdrop-blur-md bg-black/5 border border-black/10;
+    }
+     /* .glass {
+  @apply bg-white/5 border border-white/10;
+} */
+@keyframes moveStar {
+  0% {
+    transform: translate(0, 0) scale(1);
+    opacity: 0.1;
+  }
+  50% {
+    opacity: 0.8;
+  }
+  100% {
+    transform: translate(var(--moveX), var(--moveY)) scale(2);
+    opacity: 0.3;
+  }
+} 
+    .neon-text-cyan {
+      text-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .neon-text-violet {
+      text-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .neon-border-cyan {
+      box-shadow: 0 0 15px rgba(0, 0, 0, 0.05);
+    }
+
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: rgba(255, 255, 255, 0.02);
+      border-radius: 10px;
+    }
+
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+    }
+
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+  }
+
+  /* Lenis Smooth Scroll */
+  html.lenis {
+    height: auto;
+  }
+
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+
+  .lenis.lenis-smooth [data-lenis-prevent] {
+    overscroll-behavior: contain;
+  }
+
+  .lenis.lenis-stopped {
+    overflow: hidden;
+  }
+
+  .lenis.lenis-scrolling iframe {
+    pointer-events: none;
+  }
+
+
+  body {
+    margin: 0;
+    padding: 0;
+  }

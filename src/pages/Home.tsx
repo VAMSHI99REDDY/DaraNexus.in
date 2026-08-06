@@ -6,6 +6,7 @@ import { Earth3D, ParticleBackground, FuturisticDoor, Mist, EarthRevealContent }
 import { ChevronDown, ArrowRight, X, Code, Palette, Globe, Rocket, Shield, Layers, Zap, Cpu, Building2, Smartphone, Terminal, Link, CloudUpload, Server, ShieldAlert, BarChart3, RefreshCw } from 'lucide-react';
 import Tilt from 'react-parallax-tilt';
 import * as THREE from 'three';
+import { Achievements } from '../components/Achievements';
 
 const ZoomingScene = ({ scrollYProgress }: { scrollYProgress: any }) => {
   // Smooth out the scroll progress
@@ -172,7 +173,7 @@ export const Home = () => {
     { text: "We work when you work (and when you don’t).", icon: "⚡" },
   ];
   const scrollToBottom = async () => {
-    const sections = ['values', 'why-nexus', 'what-we-offer', 'mission', 'contact-preview', 'about', 'services', 'careers', 'contact','footer'];
+    const sections = ['values', 'why-nexus', 'what-we-offer', 'achievements', 'mission', 'contact-preview', 'about', 'services', 'careers', 'contact','footer'];
     
     const smoothScrollTo = (targetY: number, duration: number): Promise<void> => {
       return new Promise((resolve) => {
@@ -479,6 +480,9 @@ export const Home = () => {
           </div>
         </div>
       </section>
+
+      {/* Achievements Section */}
+      <Achievements />
 
       {/* Mission Section */}
       {/* <section className="py-40 px-6 relative overflow-hidden" > */}
